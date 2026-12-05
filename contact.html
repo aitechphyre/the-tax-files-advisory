@@ -38,6 +38,20 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;g
 .btn.ghost{background:transparent;color:var(--accent)}
 .btn.light{background:var(--on-band);color:var(--band);border-color:var(--on-band)}
 a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* hero banner (matches landing page) */
+.hb{position:relative;color:var(--on-band);background:var(--band)}
+.hb .wrap{position:relative;display:grid;gap:24px;justify-items:start;padding-block:84px;max-width:1160px}
+.hb{overflow:hidden}
+.hb .bn-grid{display:block;position:static}
+.hb .bn-txt{display:grid;gap:24px;justify-items:start;max-width:min(600px,54%)}
+.hb .bn-bg{display:none}
+.hb .bn-ph{position:absolute;right:0;top:0;height:100%;width:min(46%,447px);object-fit:cover;object-position:50% 14%;display:block;opacity:.92;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 42%,#000 90%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 42%,#000 90%,transparent 100%)}
+@media(min-width:1200px){.hb .bn-bg{display:block;position:absolute;right:0;top:0;height:100%;width:52%;background:url(banner-photo.jpg) 50% 8%/cover no-repeat;filter:blur(22px) saturate(1.05);transform:scale(1.15);opacity:.8;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 45%);mask-image:linear-gradient(to right,transparent 0,#000 45%)}.hb .bn-ph{width:580px;right:calc(26% - 290px);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%)}}
+@media(min-width:861px){.hb{min-height:564px;display:flex;align-items:center}.hb .bn-grid{width:100%}}
+@media(min-width:1200px){.hb{min-height:733px}}
+@media(max-width:860px){.hb .bn-txt{max-width:none}.hb .bn-ph{position:relative;right:auto;width:100%;height:min(118vw,500px);margin-top:28px;object-position:50% 22%;-webkit-mask-image:linear-gradient(to top,transparent 0,#000 45%);mask-image:linear-gradient(to top,transparent 0,#000 45%)}.hb .bn-grid{padding-bottom:0}.hb{padding-bottom:0}}
+.hb h1{font:700 clamp(2.2rem,5.5vw,3.4rem)/1.08 var(--f-display);margin:0;color:#fff;max-width:20ch}
+.hb p{color:var(--band-muted);max-width:52ch;font-size:1.1rem}
 .hero{background:var(--band);color:var(--on-band);padding-block:64px 56px}
 .eyebrow{font:500 .75rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--band-muted)}
 .hero h1{font:700 clamp(2.2rem,5.5vw,3.4rem)/1.08 var(--f-display);margin:14px 0 14px;color:#fff}
@@ -174,11 +188,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></header>
 
-<section class="hero"><div class="wrap">
-  <span class="eyebrow">Contact</span>
-  <h1>Meet Your Tax Advisor</h1>
-  <p>Whether you are an individual taxpayer, a growing family, a small-business owner, or an investor with multiple income sources, we are committed to helping you navigate your tax filing responsibilities with professionalism, care, and confidence.</p>
-</div></section>
+<section class="hb" aria-label="Contact">
+  <div class="wrap bn-grid">
+    <div class="bn-txt">
+      <span class="eyebrow" style="color:var(--on-band)">Contact</span>
+      <h1>Meet Your Tax Advisor</h1>
+      <p>Whether you are an individual taxpayer, a growing family, a small-business owner, or an investor with multiple income sources, we are committed to helping you navigate your tax filing responsibilities with professionalism, care, and confidence.</p>
+      <a class="btn light" href="index.html#start">Schedule a free 15-minute call <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="bn-bg" aria-hidden="true"></div>
+    <img class="bn-ph" src="banner-photo.jpg" alt="A tax advisor in a navy blazer" width="700" height="1254">
+  </div>
+</section>
 
 <section class="block" style="padding-bottom:0"><div class="banner"><img class="pt" src="portrait-seated.jpg" alt="A tax advisor in a navy blazer seated at a desk" width="640" height="853"></div></section>
 <section class="block" id="about" style="padding-top:28px"><div class="wrap profile">
